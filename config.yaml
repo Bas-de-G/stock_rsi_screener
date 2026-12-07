@@ -309,7 +309,7 @@ tickers:
   - {symbol: VOD,   tradingview: "NASDAQ:VOD",      morningstar: xnas/vod,     markets: [sp500]}   # Vodafone Group Public Limi
 
   # Consumer Durables
-  - {symbol: GM,    tradingview: "NYSE:GM",         morningstar: xnys/gm,      markets: [sp500]}   # General Motors Company
+  - {symbol: GM,    tradingview: "NASDAQ:GM",       morningstar: xnas/gm,      markets: [sp500, nasdaq]}   # General Motors Company -- moved from NYSE to NASDAQ, Dec 2026
   - {symbol: RACE,  tradingview: "NYSE:RACE",       morningstar: xnys/race,    markets: [sp500]}   # Ferrari NV
   - {symbol: TM,    tradingview: "NYSE:TM",         morningstar: xnys/tm,      markets: [sp500]}   # Toyota Motor Corp. Sponsor
 
@@ -634,7 +634,7 @@ tickers:
   #   Process Industries    12 -> 14   Commercial Services 13 -> 15
   - {symbol: CNM,  tradingview: "NYSE:CNM",  morningstar: xnys/cnm,  markets: [sp500]}   # RSI 37
   - {symbol: AVT,  tradingview: "NASDAQ:AVT", morningstar: xnas/avt, markets: [sp500, nasdaq]}
-  - {symbol: HLT,  tradingview: "NYSE:HLT",  morningstar: xnys/hlt,  markets: [sp500]}
+  - {symbol: HLT,  tradingview: "NASDAQ:HLT", morningstar: xnas/hlt, markets: [sp500, nasdaq]}   # Hilton -- moved from NYSE to NASDAQ, Dec 2026
   - {symbol: YUM,  tradingview: "NYSE:YUM",  morningstar: xnys/yum,  markets: [sp500]}
   - {symbol: LYV,  tradingview: "NYSE:LYV",  morningstar: xnys/lyv,  markets: [sp500]}
   - {symbol: PHM,  tradingview: "NYSE:PHM",  morningstar: xnys/phm,  markets: [sp500]}
@@ -742,7 +742,6 @@ tickers:
   - {symbol: BROS, tradingview: "NYSE:BROS",     morningstar: xnys/bros,  markets: [sp500]}   # RSI 33 · Consumer Services
   - {symbol: H,    tradingview: "NYSE:H",        morningstar: xnys/h,     markets: [sp500]}   # RSI 34 · Consumer Services
   - {symbol: BDRX, tradingview: "NASDAQ:BDRX",   morningstar: xnas/bdrx,  markets: [sp500, nasdaq]}   # RSI 24 · Health Technology
-  - {symbol: INDV, tradingview: "NASDAQ:INDV",   morningstar: xnas/indv,  markets: [sp500, nasdaq]}   # RSI 31 · Health Technology
   - {symbol: HLN,  tradingview: "NYSE:HLN",      morningstar: xnys/hln,   markets: [sp500]}   # RSI 31 · Health Technology
   - {symbol: COO,  tradingview: "NASDAQ:COO",    morningstar: xnas/coo,   markets: [sp500, nasdaq]}   # RSI 33 · Health Technology
   - {symbol: NVS,  tradingview: "NYSE:NVS",      morningstar: xnys/nvs,   markets: [sp500]}   # RSI 33 · Health Technology
