@@ -89,8 +89,8 @@ ADP:
   checked: '2026-11-16'
   source: scraped
 ADS:
-  fair_value: 190.0
-  checked: '2026-10-26'
+  fair_value: 191.0
+  checked: '2026-12-15'
   source: scraped
 ADSK:
   fair_value: 254.0
@@ -374,7 +374,7 @@ CAT:
   source: scraped
 CAVA:
   fair_value: 18.0
-  checked: '2026-11-05'
+  checked: '2026-12-15'
   source: scraped
 CB:
   fair_value: 314.0
@@ -714,7 +714,7 @@ EQIX:
   source: scraped
 ESAB:
   fair_value: 121.0
-  checked: '2026-10-19'
+  checked: '2026-12-15'
   source: scraped
 ETN:
   fair_value: 333.0
@@ -725,8 +725,8 @@ ETR:
   checked: '2026-11-17'
   source: scraped
 ETSY:
-  fair_value: 74.0
-  checked: '2026-10-19'
+  fair_value: 78.0
+  checked: '2026-12-15'
   source: scraped
 EUZ:
   fair_value: 15.46
@@ -734,7 +734,7 @@ EUZ:
   source: scraped
 EXC:
   fair_value: 45.0
-  checked: '2026-10-12'
+  checked: '2026-12-15'
   source: scraped
 EXO:
   fair_value: 80.28
@@ -742,7 +742,7 @@ EXO:
   source: scraped
 F:
   fair_value: 19.0
-  checked: '2026-11-05'
+  checked: '2026-12-15'
   source: scraped
 FANG:
   fair_value: 226.0
@@ -834,7 +834,7 @@ GE:
   source: scraped
 GEHC:
   fair_value: 88.0
-  checked: '2026-10-21'
+  checked: '2026-12-15'
   source: scraped
 GEV:
   fair_value: 1080.0
@@ -858,7 +858,7 @@ GM:
   source: scraped
 GOOGL:
   fair_value: 450.0
-  checked: '2026-11-05'
+  checked: '2026-12-15'
   source: scraped
 GPC:
   fair_value: 165.49
@@ -954,7 +954,7 @@ IBM:
   source: scraped
 ICE:
   fair_value: 183.0
-  checked: '2026-10-21'
+  checked: '2026-12-15'
   source: scraped
 INCY:
   fair_value: 100.0
@@ -2005,8 +2005,8 @@ WMT:
   checked: '2026-11-17'
   source: scraped
 WPC:
-  fair_value: 79.31
-  checked: '2026-10-11'
+  fair_value: 79.86
+  checked: '2026-12-15'
   source: scraped
 WY:
   fair_value: 23.34
