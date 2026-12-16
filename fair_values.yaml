@@ -441,8 +441,8 @@ CMI:
   checked: '2026-11-10'
   source: scraped
 CMS:
-  fair_value: 68.0
-  checked: '2026-10-12'
+  fair_value: 69.0
+  checked: '2026-12-16'
   source: scraped
 CNC:
   fair_value: 75.0
