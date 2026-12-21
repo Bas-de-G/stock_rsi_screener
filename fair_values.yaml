@@ -302,7 +302,7 @@ BMW:
   source: scraped
 BMY:
   fair_value: 70.0
-  checked: '2026-11-10'
+  checked: '2026-12-21'
   source: scraped
 BN:
   fair_value: 44.77
@@ -390,7 +390,7 @@ CCL:
   source: scraped
 CDNS:
   fair_value: 350.0
-  checked: '2026-11-09'
+  checked: '2026-12-21'
   source: scraped
 CEG:
   fair_value: 240.0
@@ -401,8 +401,8 @@ CHLIFE:
   checked: '2026-12-08'
   source: scraped
 CHPT:
-  fair_value: 10.8
-  checked: '2026-11-09'
+  fair_value: 10.73
+  checked: '2026-12-21'
   source: scraped
 CHTR:
   fair_value: 280.0
@@ -513,8 +513,8 @@ CRWD:
   checked: '2026-11-16'
   source: scraped
 CRWV:
-  fair_value: 108.0
-  checked: '2026-11-10'
+  fair_value: 69.0
+  checked: '2026-12-21'
   source: scraped
 CSCO:
   fair_value: 120.0
@@ -537,8 +537,8 @@ CTVA:
   checked: '2026-12-07'
   source: scraped
 CVE:
-  fair_value: 28.55
-  checked: '2026-11-10'
+  fair_value: 28.93
+  checked: '2026-12-21'
   source: scraped
 CVS:
   fair_value: 104.0
@@ -562,7 +562,7 @@ DAL:
   source: scraped
 DASH:
   fair_value: 228.0
-  checked: '2026-11-10'
+  checked: '2026-12-21'
   source: scraped
 DBK:
   fair_value: 25.5
@@ -793,8 +793,8 @@ FISV:
   checked: '2026-11-16'
   source: scraped
 FLOW:
-  fair_value: 26.37
-  checked: '2026-11-09'
+  fair_value: 28.64
+  checked: '2026-12-21'
   source: scraped
 FME:
   fair_value: 62.0
@@ -914,7 +914,7 @@ HLT:
   source: scraped
 HON:
   fair_value: 186.0
-  checked: '2026-11-09'
+  checked: '2026-12-21'
   source: scraped
 HOOD:
   fair_value: 59.0
@@ -974,7 +974,7 @@ INSM:
   source: scraped
 INTC:
   fair_value: 85.0
-  checked: '2026-11-09'
+  checked: '2026-12-21'
   source: scraped
 INTU:
   fair_value: 387.0
@@ -1586,15 +1586,15 @@ RCL:
   source: scraped
 RDDT:
   fair_value: 175.0
-  checked: '2026-11-10'
+  checked: '2026-12-21'
   source: scraped
 REGN:
   fair_value: 880.0
   checked: '2026-11-21'
   source: scraped
 RHM:
-  fair_value: 1780.0
-  checked: '2026-11-10'
+  fair_value: 1640.0
+  checked: '2026-12-21'
   source: scraped
 RIG:
   fair_value: 5.92
@@ -1634,7 +1634,7 @@ RTO:
   source: scraped
 RTX:
   fair_value: 227.0
-  checked: '2026-11-09'
+  checked: '2026-12-21'
   source: scraped
 SANDS:
   fair_value: 19.0
@@ -1658,7 +1658,7 @@ SCCO:
   source: scraped
 SCHW:
   fair_value: 123.0
-  checked: '2026-11-09'
+  checked: '2026-12-21'
   source: scraped
 SESG:
   fair_value: 5.58
@@ -1733,8 +1733,8 @@ SOLV:
   checked: '2026-11-01'
   source: scraped
 SON:
-  fair_value: 56.77
-  checked: '2026-11-11'
+  fair_value: 56.84
+  checked: '2026-12-21'
   source: scraped
 SOUN:
   fair_value: 6.55
@@ -1802,7 +1802,7 @@ TEAM:
   source: scraped
 TER:
   fair_value: 350.0
-  checked: '2026-11-10'
+  checked: '2026-12-21'
   source: scraped
 TGT:
   fair_value: 131.0
