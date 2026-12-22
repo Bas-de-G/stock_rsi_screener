@@ -928,6 +928,10 @@ tickers:
   - {symbol: FIS,      tradingview: "NYSE:FIS",     morningstar: xnys/fis,    markets: [sp500]}   # RSI 29 · Fidelity National Information Services
   - {symbol: HALO,     tradingview: "NASDAQ:HALO",  morningstar: xnas/halo,   markets: [nasdaq]}  # RSI 29 · Halozyme, biotech
 
+  # Added 2026-12-22 on request, not from the RSI scan. EPS is down on the
+  # year, so the earnings veto holds it to a plain buy until that turns.
+  - {symbol: AUR,      tradingview: "NASDAQ:AUR",   morningstar: xnas/aur,    markets: [nasdaq]}  # Aurora Innovation, self-driving trucks
+
   # Europe
   - {symbol: RHM,      tradingview: "XETR:RHM",     morningstar: xetr/rhm,    yahoo: RHM.DE,   currency: EUR, markets: [europe]}  # RSI 34 · Rheinmetall, defence
 
