@@ -24,6 +24,11 @@ from pathlib import Path
 # Split per table rather than one blob: the multi-horizon migration has to
 # re-create a single table in place (SQLite cannot ALTER a primary key), and
 # needs that table's DDL on its own to do it.
+#
+# The five big tables are WITHOUT ROWID. An ordinary SQLite table with a text
+# primary key stores that key twice -- once in the row, once in the index that
+# enforces it -- and here the key is most of the row. Storing the row *in* the
+# index took the committed file from 91 MB to 62 MB with nothing else changed.
 _RSI_HISTORY_DDL = """
 CREATE TABLE IF NOT EXISTS rsi_history (
     symbol  TEXT NOT NULL,
@@ -41,7 +46,7 @@ CREATE TABLE IF NOT EXISTS rsi_history (
     earnings_growth        REAL,
     earnings_growth_period TEXT,   -- 'ttm' | 'fy' | NULL
     PRIMARY KEY (symbol, horizon, date)
-);
+) WITHOUT ROWID;
 """
 
 _VALUATIONS_DDL = """
@@ -55,7 +60,7 @@ CREATE TABLE IF NOT EXISTS valuations (
     moat           TEXT,
     source         TEXT NOT NULL DEFAULT 'morningstar',  -- 'morningstar' | 'manual'
     PRIMARY KEY (symbol, date)
-);
+) WITHOUT ROWID;
 """
 
 _SIGNALS_DDL = """
@@ -79,7 +84,7 @@ CREATE TABLE IF NOT EXISTS signals (
     horizon            TEXT NOT NULL DEFAULT '1d',
     direction          TEXT NOT NULL DEFAULT 'buy',  -- 'buy' | 'sell'
     PRIMARY KEY (symbol, horizon, direction, up2_date)
-);
+) WITHOUT ROWID;
 """
 
 # NOTE: what has already been announced deliberately does NOT live here. It
@@ -129,7 +134,7 @@ CREATE TABLE IF NOT EXISTS outcomes (
     max_drawdown  REAL NOT NULL,
     evaluated_at  TEXT NOT NULL,
     PRIMARY KEY (symbol, horizon, direction, up2_date, bars)
-);
+) WITHOUT ROWID;
 """
 
 # One row per signal per exit rule: the same patterns as `outcomes`, taken to
@@ -161,7 +166,7 @@ CREATE TABLE IF NOT EXISTS strategy_trades (
     deep         INTEGER NOT NULL DEFAULT 0,
     evaluated_at TEXT NOT NULL,
     PRIMARY KEY (symbol, horizon, direction, up2_date, strategy)
-);
+) WITHOUT ROWID;
 """
 
 # The Rule #1 reading for each company, recomputed every run from the same
@@ -211,6 +216,15 @@ CREATE TABLE IF NOT EXISTS crypto_highs (
 SCHEMA = (_RSI_HISTORY_DDL + _VALUATIONS_DDL + _SIGNALS_DDL + _EARNINGS_DDL
           + _OUTCOMES_DDL + _RULE_ONE_DDL + _STRATEGY_TRADES_DDL
           + _CRYPTO_HIGHS_DDL)
+
+# Tables rebuilt in place when an older database still stores their keys twice.
+_KEYED_TABLES = {
+    "rsi_history": _RSI_HISTORY_DDL,
+    "valuations": _VALUATIONS_DDL,
+    "signals": _SIGNALS_DDL,
+    "outcomes": _OUTCOMES_DDL,
+    "strategy_trades": _STRATEGY_TRADES_DDL,
+}
 
 
 
@@ -345,6 +359,46 @@ class Store:
                     "ALTER TABLE strategy_trades ADD COLUMN deep "
                     "INTEGER NOT NULL DEFAULT 0"
                 )
+
+        # Last, so every table already has its current columns.
+        self._drop_rowids()
+
+    def _drop_rowids(self) -> None:
+        """Rebuild tables that still store their primary key twice.
+
+        Runs once per database: afterwards every table already says WITHOUT
+        ROWID and this is one cheap read of the schema. All or nothing, because
+        a half-finished rebuild would leave a table renamed aside and the next
+        open would create an empty one in its place.
+        """
+        with closing(self._conn.cursor()) as cur:
+            stale = [
+                r["name"] for r in cur.execute(
+                    "SELECT name, sql FROM sqlite_master WHERE type='table'"
+                )
+                if r["name"] in _KEYED_TABLES and "WITHOUT ROWID" not in r["sql"].upper()
+            ]
+            if not stale:
+                return
+            self._conn.commit()
+            cur.execute("BEGIN")
+            try:
+                for table in stale:
+                    columns = ", ".join(
+                        r["name"] for r in cur.execute(f"PRAGMA table_info({table})")
+                    )
+                    aside = f"{table}_with_rowid"
+                    cur.execute(f"ALTER TABLE {table} RENAME TO {aside}")
+                    cur.execute(_KEYED_TABLES[table])
+                    cur.execute(
+                        f"INSERT INTO {table} ({columns}) SELECT {columns} FROM {aside}"
+                    )
+                    cur.execute(f"DROP TABLE {aside}")
+            except BaseException:
+                self._conn.rollback()
+                raise
+        self._conn.commit()
+        self._conn.execute("VACUUM")
 
     @staticmethod
     def _add_horizon_column(cur, table: str, create_ddl: str) -> None:
@@ -482,8 +536,8 @@ class Store:
             params = (*horizons, keep_bars - 1)
         with closing(self._conn.cursor()) as cur:
             cur.execute(
-                f"""DELETE FROM rsi_history WHERE rowid IN (
-                      SELECT r.rowid FROM rsi_history r
+                f"""DELETE FROM rsi_history WHERE (symbol, horizon, date) IN (
+                      SELECT r.symbol, r.horizon, r.date FROM rsi_history r
                       WHERE r.horizon IN ({placeholders})
                         AND NOT EXISTS (
                               SELECT 1 FROM signals s
@@ -761,6 +815,36 @@ class Store:
             )
         self._conn.commit()
         return len(rows)
+
+    def needs_evaluating(self) -> bool:
+        """Whether there are patterns on file but no measurements of them.
+
+        The normal state of a freshly pulled database: see `drop_derived`.
+        """
+        with closing(self._conn.cursor()) as cur:
+            cur.execute("SELECT EXISTS(SELECT 1 FROM signals)"
+                        " AND NOT EXISTS(SELECT 1 FROM outcomes)")
+            return bool(cur.fetchone()[0])
+
+    def drop_derived(self) -> int:
+        """Empty the tables `evaluate` recomputes; return how many rows went.
+
+        `outcomes` and `strategy_trades` are arithmetic over prices already on
+        file, and every run recomputes all of it before the pages are built.
+        Committing them carried half the database's size for nothing -- and
+        since `evaluate` only ever upserts, it also kept rows for exit rules
+        and tickers that had since been removed, which the leaderboard went on
+        counting.
+        """
+        with closing(self._conn.cursor()) as cur:
+            removed = 0
+            for table in ("outcomes", "strategy_trades"):
+                cur.execute(f"DELETE FROM {table}")
+                removed += cur.rowcount
+        self._conn.commit()
+        if removed:
+            self._conn.execute("VACUUM")
+        return removed
 
     def all_trades(self, strategy: str | None = None, horizon: str | None = None,
                    direction: str | None = None):

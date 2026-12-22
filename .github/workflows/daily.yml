@@ -182,6 +182,14 @@ jobs:
           SCREENER_NTFY_TOPIC: ${{ secrets.SCREENER_NTFY_TOPIC }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # The track record is recomputed by "Measure past signals" on every run,
+      # so committing it is dead weight: it was half the file. After the pages,
+      # which read it, and before the commit, which should not carry it. A
+      # failure here only means a bigger file, so it must not stop the publish.
+      - name: Slim the database
+        continue-on-error: true
+        run: python -m screener.cli slim
+
       # Collected data belongs on the default branch only. Guarded rather
       # than assumed, so a manual `workflow_dispatch` from a feature branch
       # can't push generated files into an open pull request either.

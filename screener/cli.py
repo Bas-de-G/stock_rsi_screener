@@ -1756,6 +1756,14 @@ def cmd_dashboard(config: Config, args) -> int:
     from .dashboard import build_all_dashboards, build_dashboard
 
     output = Path(args.output) if args.output else config.dashboard.output
+
+    # The committed database leaves the measurements out (see `cmd_slim`), so
+    # one that has just been pulled would draw an empty track record.
+    with Store(config.storage.database) as store:
+        unmeasured = store.needs_evaluating()
+    if unmeasured:
+        cmd_evaluate(config, args)
+
     with Store(config.storage.database) as store:
         sync_fair_values(store, config, quiet=True)
         sync_earnings_growth(store, config)
@@ -1809,6 +1817,23 @@ def cmd_prune(config: Config, args) -> int:
         print("Nothing to prune — every intraday bar on file is still readable.")
         return 0
     print(f"Pruned {removed:,} unreadable intraday bar(s); "
+          f"{before / 1e6:.1f} MB → {after / 1e6:.1f} MB.")
+    return 0
+
+
+def cmd_slim(config: Config, args) -> int:
+    """Drop what `evaluate` can recompute, so the committed file stays small.
+
+    For CI, after the pages are built and just before the commit. Nothing is
+    lost: the next run measures everything again, and `dashboard` does so by
+    itself when it finds a database in this state.
+    """
+    path = config.storage.database
+    before = path.stat().st_size if path.exists() else 0
+    with Store(path) as store:
+        removed = store.drop_derived()
+    after = path.stat().st_size if path.exists() else 0
+    print(f"Dropped {removed:,} recomputable row(s); "
           f"{before / 1e6:.1f} MB → {after / 1e6:.1f} MB.")
     return 0
 
@@ -2177,6 +2202,11 @@ def build_parser() -> argparse.ArgumentParser:
         "prune", help="drop intraday bars older than both the chart and the daily history"
     )
     p_prune.set_defaults(func=cmd_prune)
+
+    p_slim = sub.add_parser(
+        "slim", help="drop measurements `evaluate` can recompute, before committing the database"
+    )
+    p_slim.set_defaults(func=cmd_slim)
 
     p_bt = sub.add_parser(
         "backtest", help="hit rate and returns per cohort, against a random-entry baseline"

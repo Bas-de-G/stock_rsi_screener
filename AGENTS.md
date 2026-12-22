@@ -402,7 +402,29 @@ Verified the way the original was: replayed against a copy of the live database,
 letting an oversized file fail the job — the database is regenerable and the
 published page is not, so it must never be the thing that stops publishing.
 With intraday bounded, daily bars are the growth driver: ~180k rows a year,
-roughly 27 MB, so expect to revisit this around 2028.
+roughly 27 MB, which reached 91.5 MB on
+2026-12-21, well ahead of the 2028 this note once predicted.
+
+**The committed database leaves out everything `evaluate` recomputes.** Two
+changes took it from 91.5 MB to 33.4 MB, growing ~0.08 MB a day rather than
+~0.35:
+
+- **The five big tables are `WITHOUT ROWID`.** An ordinary table with a text
+  primary key stores the key twice, and here the key is most of the row.
+  `Store._drop_rowids` rebuilds an older file once, on first open. These tables
+  therefore have **no `rowid` column** — address rows by their key.
+- **`screener slim` empties `outcomes` and `strategy_trades`** in CI, after the
+  pages are built and before the commit. So a freshly pulled database has *no*
+  measurements, by design: `dashboard` runs `evaluate` itself when it finds one,
+  and `backtest` asks you to. Don't put anything in those two tables that can't
+  be recomputed from prices on file.
+
+Starting from empty also means they hold only what the current config produces.
+`evaluate` only upserts, so rows for retired exit rules and removed tickers used
+to linger, and the leaderboard went on counting INDV after it was delisted and
+dropped. Replayed on the live database: every price, signal and valuation row
+unchanged, the four live pages byte-identical, and only INDV's 16 trades gone
+from the history page.
 
 **Running the screener locally modifies a tracked file, which blocks `git
 pull`.** `data/screener.db` (and the CSVs) are force-added by CI, so they stay

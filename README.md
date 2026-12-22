@@ -793,6 +793,16 @@ Checked by replaying a copy of the live database: 283,005 bars removed, every
 dashboard page byte-identical, all 17,828 measured outcomes unchanged, 78 MB →
 46 MB. It runs on every scheduled run and is a no-op once the backlog is gone.
 
+```bash
+python -m screener.cli slim       # drop measurements that can be recomputed
+```
+
+The scheduled run also does this just before it commits. The track record is
+recalculated from prices on every run, so storing it only made the file bigger:
+leaving it out, and storing each row's key once instead of twice, took the
+database from 91 MB to 33 MB. After a `git pull`, `dashboard` recalculates it by
+itself, which adds about ten seconds.
+
 Inspect it without SQL:
 
 ```bash

@@ -466,3 +466,145 @@ def test_the_floor_keeps_exactly_the_bars_it_says(store):
     store.upsert_rsi_point(RsiPoint("NVDA", "2026-01-05", 100.0, 50.0, "live:tradingview", horizon="1d"))
     assert store.prune_unmeasurable_intraday(keep_bars=5) == 9
     assert len(_dates(store, "NVDA", "1h")) == 5
+
+
+# -- keeping the committed file small ---------------------------------------
+
+
+KEYED = ("rsi_history", "valuations", "signals", "outcomes", "strategy_trades")
+
+
+def _with_rowids(path):
+    """Rewrite a database the way it looked before keys were stored once."""
+    db = sqlite3.connect(path)
+    for table in KEYED:
+        (sql,) = db.execute("SELECT sql FROM sqlite_master WHERE name=?", (table,)).fetchone()
+        db.execute(f"CREATE TABLE keep AS SELECT * FROM {table}")
+        db.execute(f"DROP TABLE {table}")
+        db.execute(sql.replace("WITHOUT ROWID", ""))
+        db.execute(f"INSERT INTO {table} SELECT * FROM keep")
+        db.execute("DROP TABLE keep")
+    db.commit()
+    db.close()
+
+
+def _contents(path):
+    db = sqlite3.connect(path)
+    try:
+        return {t: sorted(db.execute(f"SELECT * FROM {t}").fetchall(), key=repr) for t in KEYED}
+    finally:
+        db.close()
+
+
+def _schemas(path):
+    db = sqlite3.connect(path)
+    try:
+        return dict(db.execute("SELECT name, sql FROM sqlite_master WHERE type='table'"))
+    finally:
+        db.close()
+
+
+def _measured(path):
+    """A database with a row in every table, including the derived two."""
+    from screener.outcomes import Outcome
+    from screener.strategies import Trade
+
+    with Store(path) as s:
+        s.upsert_rsi_point(RsiPoint("A", "2026-01-01", 10.0, 29.0, "live:tradingview", 4.0, "ttm"))
+        s.upsert_rsi_point(RsiPoint("A", "2026-01-01T14:30", 10.5, 31.0, "backfill:yahoo", horizon="1h"))
+        s.upsert_valuation(Valuation("A", "2026-01-01", 10.0, 20.0))
+        s.record_signal(_signal("A"))
+        s.replace_outcomes([Outcome("A", "1d", "buy", "2026-01-01", 5, 10, 11, .1, .1, 0.0)])
+        s.record_trades([Trade("A", "1d", "buy", "2026-01-01", "even", 10, 11, .1, 5, "target")])
+
+
+def _signal(symbol):
+    return Signal(symbol, "2025-12-28", "2025-12-30", "2026-01-01", 10.0, 20.0,
+                  True, True, True, "2026-01-01T00:00:00")
+
+
+def test_an_older_database_is_rebuilt_without_losing_a_row(tmp_path):
+    path = tmp_path / "old.db"
+    _measured(path)
+    _with_rowids(path)
+    before = _contents(path)
+    assert all(before[t] for t in KEYED)
+    assert not any("WITHOUT ROWID" in _schemas(path)[t] for t in KEYED)
+
+    with Store(path):
+        pass
+
+    schemas = _schemas(path)
+    assert all("WITHOUT ROWID" in schemas[t] for t in KEYED)
+    assert not [t for t in schemas if t.endswith("_with_rowid")]
+    assert _contents(path) == before
+
+
+def test_a_failed_rebuild_leaves_the_old_tables_as_they_were(tmp_path, monkeypatch):
+    """Renamed aside and never copied back would read as an empty history."""
+    import screener.storage as storage
+
+    path = tmp_path / "old.db"
+    _measured(path)
+    _with_rowids(path)
+    before = _contents(path)
+    monkeypatch.setitem(storage._KEYED_TABLES, "strategy_trades", "CREATE TABLE nonsense (")
+    with pytest.raises(sqlite3.Error):
+        Store(path)
+    assert _contents(path) == before
+    assert not [t for t in _schemas(path) if t.endswith("_with_rowid")]
+
+
+def test_slimming_drops_only_what_evaluate_recomputes(tmp_path):
+    path = tmp_path / "s.db"
+    _measured(path)
+    before = _contents(path)
+    with Store(path) as s:
+        assert not s.needs_evaluating()
+        assert s.drop_derived() == 2
+        assert s.needs_evaluating()
+        assert s.drop_derived() == 0
+    after = _contents(path)
+    assert after["outcomes"] == after["strategy_trades"] == []
+    for table in ("rsi_history", "valuations", "signals"):
+        assert after[table] == before[table]
+
+
+def test_an_empty_database_has_nothing_to_evaluate(store):
+    assert not store.needs_evaluating()
+
+
+def test_the_workflow_slims_after_the_pages_and_before_the_commit():
+    from pathlib import Path
+
+    text = (Path(__file__).parent.parent / ".github/workflows/daily.yml").read_text()
+    order = [text.index(f"- name: {step}") for step in (
+        "Measure past signals", "Build dashboards", "Slim the database", "Commit collected data",
+    )]
+    assert order == sorted(order)
+
+
+@pytest.mark.parametrize("measured", [False, True])
+def test_dashboard_measures_a_freshly_pulled_database_first(tmp_path, monkeypatch, measured):
+    """The committed file has no track record in it; the page must not go blank."""
+    from types import SimpleNamespace
+
+    from screener import cli, dashboard
+
+    path = tmp_path / "s.db"
+    _measured(path)
+    if not measured:
+        with Store(path) as s:
+            s.drop_derived()
+
+    calls = []
+    monkeypatch.setattr(cli, "cmd_evaluate", lambda *a: calls.append("evaluate"))
+    monkeypatch.setattr(cli, "sync_fair_values", lambda *a, **k: None)
+    monkeypatch.setattr(cli, "sync_earnings_growth", lambda *a, **k: None)
+    monkeypatch.setattr(cli, "_journal_recommendations", lambda *a: 0)
+    monkeypatch.setattr(dashboard, "build_all_dashboards", lambda *a: calls.append("build") or [])
+    config = SimpleNamespace(storage=SimpleNamespace(database=path))
+    args = SimpleNamespace(output=str(tmp_path / "i.html"), horizon=None, no_notify=True, open=False)
+
+    assert cli.cmd_dashboard(config, args) == 0
+    assert calls == (["build"] if measured else ["evaluate", "build"])
