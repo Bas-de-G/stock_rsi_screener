@@ -54,7 +54,7 @@ ABT:
   source: scraped
 ACA:
   fair_value: 21.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 ACHR:
   fair_value: 6.83
@@ -65,8 +65,8 @@ ACN:
   checked: '2026-11-21'
   source: scraped
 ACS:
-  fair_value: 98.84
-  checked: '2026-11-21'
+  fair_value: 121.0
+  checked: '2026-12-31'
   source: scraped
 AD:
   fair_value: 4.0
@@ -221,8 +221,8 @@ AVGO:
   checked: '2026-12-08'
   source: scraped
 AVT:
-  fair_value: 83.77
-  checked: '2026-11-21'
+  fair_value: 90.0
+  checked: '2026-12-31'
   source: scraped
 AXP:
   fair_value: 338.0
@@ -230,7 +230,7 @@ AXP:
   source: scraped
 BA:
   fair_value: 242.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 BAB:
   fair_value: 1417.0
@@ -238,11 +238,11 @@ BAB:
   source: scraped
 BAC:
   fair_value: 62.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 BARC:
   fair_value: 510.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 BB:
   fair_value: 8.0
@@ -294,7 +294,7 @@ BKW:
   source: scraped
 BLK:
   fair_value: 1280.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 BLNK:
   fair_value: 8.79
@@ -302,7 +302,7 @@ BLNK:
   source: scraped
 BMW:
   fair_value: 67.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 BMY:
   fair_value: 70.0
@@ -314,7 +314,7 @@ BN:
   source: scraped
 BNP:
   fair_value: 132.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 BNTX:
   fair_value: 76.0
@@ -326,7 +326,7 @@ BNY:
   source: scraped
 BRK.B:
   fair_value: 510.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 BROS:
   fair_value: 29.0
@@ -410,7 +410,7 @@ CHPT:
   source: scraped
 CHTR:
   fair_value: 280.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 CHUGAI:
   fair_value: 8700.0
@@ -438,7 +438,7 @@ CMCSA:
   source: scraped
 CME:
   fair_value: 305.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 CMI:
   fair_value: 530.0
@@ -509,8 +509,8 @@ CRM:
   checked: '2026-12-20'
   source: scraped
 CRS:
-  fair_value: 327.67
-  checked: '2026-11-21'
+  fair_value: 368.34
+  checked: '2026-12-31'
   source: scraped
 CRWD:
   fair_value: 184.0
@@ -550,7 +550,7 @@ CVS:
   source: scraped
 CVX:
   fair_value: 202.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 CX:
   fair_value: 13.27
@@ -570,7 +570,7 @@ DASH:
   source: scraped
 DBK:
   fair_value: 25.5
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 DD:
   fair_value: 170.0
@@ -581,8 +581,8 @@ DDOG:
   checked: '2026-12-28'
   source: scraped
 DE:
-  fair_value: 610.0
-  checked: '2026-11-21'
+  fair_value: 590.0
+  checked: '2026-12-31'
   source: scraped
 DECK:
   fair_value: 131.0
@@ -593,8 +593,8 @@ DELL:
   checked: '2026-12-27'
   source: scraped
 DEZ:
-  fair_value: 10.3
-  checked: '2026-11-21'
+  fair_value: 12.84
+  checked: '2026-12-31'
   source: scraped
 DG:
   fair_value: 131.0
@@ -654,7 +654,7 @@ DVA:
   source: scraped
 DVN:
   fair_value: 64.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 DXCM:
   fair_value: 79.0
@@ -681,8 +681,8 @@ EIX:
   checked: '2026-11-21'
   source: scraped
 EKT:
-  fair_value: 26.7
-  checked: '2026-11-21'
+  fair_value: 29.56
+  checked: '2026-12-31'
   source: scraped
 EL:
   fair_value: 110.0
@@ -690,7 +690,7 @@ EL:
   source: scraped
 ELV:
   fair_value: 508.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 EMR:
   fair_value: 113.0
@@ -698,7 +698,7 @@ EMR:
   source: scraped
 EN:
   fair_value: 60.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 ENB:
   fair_value: 54.0
@@ -710,7 +710,7 @@ EOG:
   source: scraped
 EPAM:
   fair_value: 138.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 EQIX:
   fair_value: 1100.0
@@ -733,8 +733,8 @@ ETSY:
   checked: '2026-12-15'
   source: scraped
 EUZ:
-  fair_value: 15.46
-  checked: '2026-11-21'
+  fair_value: 18.28
+  checked: '2026-12-31'
   source: scraped
 EXC:
   fair_value: 45.0
@@ -817,12 +817,12 @@ FTV:
   checked: '2026-12-28'
   source: scraped
 FUR:
-  fair_value: 11.58
-  checked: '2026-11-21'
+  fair_value: 10.98
+  checked: '2026-12-31'
   source: scraped
 FVRR:
-  fair_value: 15.17
-  checked: '2026-11-21'
+  fair_value: 7.39
+  checked: '2026-12-31'
   source: scraped
 GBLB:
   fair_value: 85.79
@@ -905,8 +905,8 @@ HEIA:
   checked: '2026-12-07'
   source: scraped
 HFG:
-  fair_value: 5.52
-  checked: '2026-11-21'
+  fair_value: 3.34
+  checked: '2026-12-31'
   source: scraped
 HLN:
   fair_value: 10.0
@@ -973,8 +973,8 @@ INGA:
   checked: '2026-12-27'
   source: scraped
 INSM:
-  fair_value: 155.58
-  checked: '2026-11-21'
+  fair_value: 147.55
+  checked: '2026-12-31'
   source: scraped
 INTC:
   fair_value: 85.0
@@ -1125,8 +1125,8 @@ LITE:
   checked: '2026-12-28'
   source: scraped
 LLY:
-  fair_value: 980.0
-  checked: '2026-11-21'
+  fair_value: 1130.0
+  checked: '2026-12-31'
   source: scraped
 LMT:
   fair_value: 680.0
@@ -1178,7 +1178,7 @@ MAIRE:
   source: scraped
 MAR:
   fair_value: 302.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 MBG:
   fair_value: 28.0
@@ -1190,7 +1190,7 @@ MC:
   source: scraped
 MCD:
   fair_value: 270.0
-  checked: '2026-11-10'
+  checked: '2026-12-31'
   source: scraped
 MCHP:
   fair_value: 80.0
@@ -1198,7 +1198,7 @@ MCHP:
   source: scraped
 MCK:
   fair_value: 980.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 MCO:
   fair_value: 550.0
@@ -1258,7 +1258,7 @@ MRK:
   source: scraped
 MRSH:
   fair_value: 191.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 MRVL:
   fair_value: 345.0
@@ -1274,11 +1274,11 @@ MSFT:
   source: scraped
 MSI:
   fair_value: 500.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 MT:
-  fair_value: 61.22
-  checked: '2026-11-21'
+  fair_value: 66.33
+  checked: '2026-12-31'
   source: scraped
 MTZ:
   fair_value: 240.0
@@ -1321,8 +1321,8 @@ NKE:
   checked: '2026-12-07'
   source: scraped
 NLY:
-  fair_value: 21.43
-  checked: '2026-11-21'
+  fair_value: 22.35
+  checked: '2026-12-31'
   source: scraped
 NN:
   fair_value: 80.0
@@ -1414,7 +1414,7 @@ OPEN:
   source: scraped
 ORA:
   fair_value: 16.5
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 ORCL:
   fair_value: 191.0
@@ -1514,7 +1514,7 @@ PM:
   source: scraped
 PNC:
   fair_value: 257.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 PNE3:
   fair_value: 5.31
@@ -1534,7 +1534,7 @@ PPG:
   source: scraped
 PPIH:
   fair_value: 1000.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 PROP:
   fair_value: 0.63
@@ -1574,7 +1574,7 @@ RACE:
   source: scraped
 RAND:
   fair_value: 36.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 RBLX:
   fair_value: 45.0
@@ -1614,15 +1614,15 @@ RL:
   source: scraped
 ROL:
   fair_value: 46.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 ROST:
   fair_value: 187.0
   checked: '2026-12-28'
   source: scraped
 RR:
-  fair_value: 1520.0
-  checked: '2026-11-21'
+  fair_value: 1680.0
+  checked: '2026-12-31'
   source: scraped
 RRR:
   fair_value: 53.72
@@ -1665,8 +1665,8 @@ SCHW:
   checked: '2026-12-21'
   source: scraped
 SESG:
-  fair_value: 5.58
-  checked: '2026-11-21'
+  fair_value: 7.62
+  checked: '2026-12-31'
   source: scraped
 SEYE:
   fair_value: 65.98
@@ -1685,8 +1685,8 @@ SGO:
   checked: '2026-12-09'
   source: scraped
 SHEL:
-  fair_value: 101.0
-  checked: '2026-11-21'
+  fair_value: 30.0
+  checked: '2026-12-31'
   source: scraped
 SHOP:
   fair_value: 140.0
@@ -1765,12 +1765,12 @@ STE:
   checked: '2026-12-09'
   source: scraped
 STLA:
-  fair_value: 10.0
-  checked: '2026-11-21'
+  fair_value: 18.0
+  checked: '2026-12-31'
   source: scraped
 STLD:
-  fair_value: 208.28
-  checked: '2026-11-21'
+  fair_value: 214.59
+  checked: '2026-12-31'
   source: scraped
 STX:
   fair_value: 700.0
@@ -1817,8 +1817,8 @@ TGYM:
   checked: '2026-12-27'
   source: scraped
 THC:
-  fair_value: 304.0
-  checked: '2026-11-21'
+  fair_value: 332.0
+  checked: '2026-12-31'
   source: scraped
 TJX:
   fair_value: 136.0
@@ -1946,7 +1946,7 @@ VLO:
   source: scraped
 VMC:
   fair_value: 240.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 VNA:
   fair_value: 14.0
@@ -1989,12 +1989,12 @@ WFC:
   checked: '2026-12-20'
   source: scraped
 WHR:
-  fair_value: 40.96
-  checked: '2026-11-21'
+  fair_value: 29.67
+  checked: '2026-12-31'
   source: scraped
 WKL:
   fair_value: 120.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 WM:
   fair_value: 220.0
@@ -2030,7 +2030,7 @@ XIAOMI:
   source: scraped
 XOM:
   fair_value: 162.0
-  checked: '2026-11-21'
+  checked: '2026-12-31'
   source: scraped
 XPEV:
   fair_value: 14.0
